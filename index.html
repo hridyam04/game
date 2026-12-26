@@ -57,47 +57,47 @@ button {
 let level = 0;
 
 let questions = [
-{
-q: "What do I miss most about you?",
-a: [“SSH ❤️", “Shubanand”, “Pervy ],
-correct: 0
-},
-{
-q: "What makes me happiest?",
-a: ["Your attention", “Feeding me , “lazing around”],
-correct: 0
-},
-{
-q: "What's our favourite thing?",
-a: [“So many but need to circle on one , "Arguing", "Doing nothing"],
-correct: 0
-},
-{
-q: "When I say I'm fine, what should you do?",
-a: ["Give me a hug", “Give me a kiss, "Ignore me"],
-correct: 0
-},
-{
-q: "What do I want right now?",
-a: ["A BIG HUG FROM YOU ❤️", “Nothing, "Pizza"],
-correct: 0
-}
+  {
+    q: "What do I miss most about you?",
+    a: ["SSH ❤️", "Shubanand", "Pervy"],
+    correct: 0
+  },
+  {
+    q: "What makes me happiest?",
+    a: ["Your attention", "Feeding me", "Lazing around"],
+    correct: 0
+  },
+  {
+    q: "What's our favourite thing?",
+    a: ["So many but need to circle on one", "Arguing", "Doing nothing"],
+    correct: 0
+  },
+  {
+    q: "When I say I'm fine, what should you do?",
+    a: ["Give me a hug", "Give me a kiss", "Ignore me"],
+    correct: 0
+  },
+  {
+    q: "What do I want right now?",
+    a: ["A BIG HUG FROM YOU ❤️", "Nothing", "Pizza"],
+    correct: 0
+  }
 ];
 
 function start() {
+  level = 0;
   showQuestion();
 }
 
 function showQuestion() {
-
   let q = questions[level];
 
   let html = `
-  <h2>Level ${level+1} 💕</h2>
-  <h3>${q.q}</h3>
+    <h2>Level ${level + 1} 💕</h2>
+    <h3>${q.q}</h3>
   `;
 
-  q.a.forEach((answer,i) => {
+  q.a.forEach((answer, i) => {
     html += `<button onclick="check(${i})">${answer}</button>`;
   });
 
@@ -105,36 +105,34 @@ function showQuestion() {
 }
 
 function check(answer) {
-
-  if(answer === questions[level].correct) {
-
+  if (answer === questions[level].correct) {
     level++;
 
-    if(level === questions.length) {
+    if (level === questions.length) {
       document.getElementById("game").innerHTML = `
-      <h1>🏆 YOU WON MY HEART! ❤️</h1>
-      <h2>Congratulations, baby!</h2>
-      <p>You have officially won the heart
-      of the girl who was already madly
-      in love with you.</p>
-      <p>I miss you so much.</p>
-      <h1>LOVE YOU FOREVER 💗</h1>
-      <p>Can't wait to see you again!</p>
+        <h1>🏆 YOU WON MY HEART! ❤️</h1>
+        <h2>Congratulations, baby!</h2>
+        <p>You have officially won the heart
+        of the girl who was already madly
+        in love with you.</p>
+        <p>I miss you so much.</p>
+        <h1>LOVE YOU FOREVER 💗</h1>
+        <p>Can't wait to see you again!</p>
       `;
     } else {
       document.getElementById("game").innerHTML = `
-      <h1>Correct! 🥹❤️</h1>
-      <p>You know me so well!</p>
-      <button class="next" onclick="showQuestion()">
-      NEXT LEVEL →
-      </button>
+        <h1>Correct! 🥹❤️</h1>
+        <p>You know me so well!</p>
+        <button class="next" onclick="showQuestion()">
+          NEXT LEVEL →
+        </button>
       `;
     }
-
   } else {
-    alert("Wrong answer! Try again babe  😂❤️");
+    alert("Wrong answer! Try again babe 😂❤️");
   }
 }
+
 
 </script>
 
